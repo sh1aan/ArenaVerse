@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} | {{ BRAND }}{% endblock %}
+{% block main %}
+<section class="wrap glass card"><h1>{{ title }}</h1>{{ body|safe }}
+{% if contact %}
+<form method="post" action="{{ form_url }}">
+  <label for="e">Email</label><input id="e" name="email" type="email" required>
+  <label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea>
+  <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <button class="cta">Send</button>
+</form>{% endif %}
+</section>
+{% endblock %}

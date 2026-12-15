@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block main %}
+{% if not list_only %}
+<div id="intro" class="intro" role="dialog" aria-label="Welcome">
+  <div class="glass card hero">
+    <h1>Welcome to {{ BRAND }}</h1>
+    <p id="greet">Every sport. Three roles. One arena.</p>
+    <label for="nm">Your name</label>
+    <input id="nm" maxlength="20" autocomplete="given-name" placeholder="e.g. Shaan">
+    <button id="enter" class="cta">Enter the arena</button>
+  </div>
+</div>
+{% endif %}
+<section class="wrap">
+  <h2 id="hello">Pick a sport</h2>
+  <p>Play as a <b>player</b>, <b>manager</b> or <b>referee</b>.</p>
+  <div class="grid">
+  {% for s in sports %}
+    <a class="glass tile" style="--hue:{{ s.hue }}" href="{{ url_for('sport', slug=s.slug) }}">
+      <span class="ico" aria-hidden="true">{{ s.emoji }}</span><b>{{ s.name }}</b><small>{{ s.tag }}</small></a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url_for('static', filename='intro.js') }}"></script>
+{% endblock %}

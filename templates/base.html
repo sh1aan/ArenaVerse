@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ BRAND }}: every sport, play any role{% endblock %}</title>
+<meta name="description" content="{{ BRAND }}: 25 sports in 3D. Play as a player, manager or referee.">
+<meta property="og:title" content="{{ BRAND }}"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏆</text></svg>">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+{% if GA_ID %}<script async src="https://www.googletagmanager.com/gtag/js?id={{ GA_ID }}"></script>{% endif %}
+</head>
+<body style="--hue:{% block hue %}220{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="glass bar"><a class="logo" href="{{ url_for('home') }}">🏆 {{ BRAND }}</a>
+<nav aria-label="Main">{% for e,l in NAV %}<a href="{{ url_for(e) }}">{{ l }}</a>{% endfor %}</nav></header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer class="bar"><a href="{{ url_for('privacy') }}">Privacy</a> · <a href="{{ url_for('terms') }}">Terms</a> · © {{ BRAND }}</footer>
+{% block scripts %}{% endblock %}
+</body></html>

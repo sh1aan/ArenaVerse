@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ s.name }} | {{ BRAND }}{% endblock %}
+{% block hue %}{{ s.hue }}{% endblock %}
+{% block main %}
+<section class="wrap">
+  <h1>{{ s.emoji }} {{ s.name }}</h1>
+  <p>{{ s.tag }} <small>Origin: {{ s.origin }}</small></p>
+  <div class="roles" role="group" aria-label="Choose your role">
+    <button class="cta" data-role="player">Player</button>
+    <button class="cta" data-role="manager">Manager</button>
+    <button class="cta" data-role="referee">Referee</button>
+  </div>
+  <div class="glass stagebox">
+    <canvas id="stage" data-hue="{{ s.hue }}" aria-label="3D {{ s.name }} arena"></canvas>
+    <div id="hud" aria-live="polite">Choose a role to start.</div>
+    <div id="actions"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{{ url_for('static', filename='game.js') }}"></script>
+{% endblock %}
